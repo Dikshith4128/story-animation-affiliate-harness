@@ -1,5 +1,12 @@
 # Story-Animation Affiliate Harness (LangGraph + Blender)
 
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1.2+-green.svg)](https://github.com/langchain-ai/langgraph)
+[![Blender 5.2 LTS](https://img.shields.io/badge/Blender-5.2_LTS-orange.svg)](https://www.blender.org/download/lts/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> **Team-06 | Team RoboManipal | Hardware Hackathon 3.0**
+
 A loop that researches what short-video audiences are watching, picks a trending product, writes a relatable story, renders it in Blender, and packages it with your affiliate link and disclosures. Every video waits for **your approval** before it goes anywhere. It learns from results over time.
 
 ```
@@ -102,3 +109,31 @@ Memory: `data\memory.db` (scripts history, rejections, lessons, formats), `data\
 - Instagram posting is manual (from `runs\<id>\post\`). Transcript fetching must run from your home connection (YouTube blocks cloud IPs).
 - Earnings depend on audience, click-through and conversion. Nothing here guarantees income. Running costs are LLM tokens, TTS, and your PC's render time.
 - Always follow Amazon Associates rules, ASCI disclosure guidelines and platform policies. The compliance gate checks the basics, but you're the final reviewer.
+
+## 8. Architecture Diagrams
+
+See [`docs/architecture.md`](docs/architecture.md) for full Mermaid diagrams:
+- **System Overview** — Research → Production → Learning data flow
+- **Five-Level Loop Architecture** — L0 through L4
+- **Data Flow** — External sources, AI services, databases, render pipeline
+- **Compliance Pipeline** — Banned claims, fact-checking, disclosure verification
+
+## 9. Related Projects & Ecosystem
+
+This harness builds on and integrates with:
+
+| Area | Key Project | Stars |
+|---|---|---|
+| Blender + AI | [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | 36.3k |
+| Blender Skills | [blender-skills](https://github.com/arjun988/blender-skills) | 5.4k |
+| Deep Research | [gpt-researcher](https://github.com/assafelovic/gpt-researcher) | 31k |
+| Research Agent | [deep-research](https://github.com/dzhng/deep-research) | 19.9k |
+| Self-Improving | [letta](https://github.com/letta-ai/letta) | 25.6k |
+| Multi-Agent RL | [GPTSwarm](https://github.com/metauto-ai/GPTSwarm) | 1.1k |
+| Transcripts | [youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) | 8.7k |
+| YouTube MCP | [youtube-mcp-server](https://github.com/pauling-ai/youtube-mcp-server) | 39 |
+| Loop Control | [loopgain](https://github.com/loopgain-ai/loopgain) | 127 |
+
+## 10. License
+
+[MIT](LICENSE)
