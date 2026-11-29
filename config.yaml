@@ -35,7 +35,7 @@ llm:
   pricing_inr_per_mtok: {input: 0, output: 0}   # fill in to get ₹ cost tracking
 
 voice:
-  provider: sarvam                  # sarvam | none
+  provider: edge_tts                # edge_tts (free, high quality) | gtts (free) | sarvam (paid) | none
   model: "bulbul:v3"
   speakers: {en: shubh, hi: shubh, te: shubh}
   language_codes: {en: en-IN, hi: hi-IN, te: te-IN, ta: ta-IN, kn: kn-IN, ml: ml-IN, bn: bn-IN, mr: mr-IN}
