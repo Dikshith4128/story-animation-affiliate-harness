@@ -1,0 +1,19 @@
+# DEMO product for dry-run only (ids starting with B0SAMPLE are ignored in live mode).
+# Replace with real products: copy facts from the Amazon listing into inbox/products/<ASIN>.yaml
+id: B0SAMPLE01
+title: "Rechargeable LED Desk Lamp with Touch Dimmer"
+short_name: "touch desk lamp"
+url: "https://www.amazon.in/dp/B0SAMPLE01"
+category: "home & office desk"
+price_inr: 899
+commission_rate: 0.05
+rating: 4.2
+review_count: 3400
+features:
+  - "Touch control with 3 brightness levels"
+  - "Rechargeable battery, no cable needed on the desk"
+  - "Folds flat to fit in a bag"
+colors: ["white"]
+size_cm: 30
+model_hint: device
+model_glb: ""

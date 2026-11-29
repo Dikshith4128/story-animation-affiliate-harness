@@ -1,0 +1,11 @@
+{
+  "environments": ["kitchen", "bedroom", "hostel_room", "office_desk", "living_room", "balcony_rain", "cafe", "car_interior", "studio_white", "studio_gradient"],
+  "lighting": ["warm_evening", "bright_day", "cool_night", "studio_soft", "dramatic_rim", "rainy_blue"],
+  "palettes": ["warm", "cool", "pastel", "neon", "earthy", "mono"],
+  "cameras": ["wide_establish", "push_in_closeup", "pull_out_reveal", "orbit_hero", "low_angle_hero", "over_shoulder", "top_down", "dolly_left", "dolly_right", "static_medium"],
+  "character_anims": ["idle", "frustrated_shake", "happy_jump", "sad_slump", "surprised_lean", "walk_in", "walk_out", "reach_pick", "point", "nod", "shrug"],
+  "product_anims": ["hidden", "sit", "spin_hero", "pop_in", "slide_in", "float_glow", "use_demo", "drop_in"],
+  "marks": ["left", "center", "right", "table", "hand_c1", "floor_front"],
+  "model_hints": ["box", "bottle", "cylinder", "flat", "sphere", "device", "cable"],
+  "targets": ["c1", "c2", "product", "scene"]
+}

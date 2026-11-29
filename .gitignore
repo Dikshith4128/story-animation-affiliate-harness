@@ -1,0 +1,9 @@
+.env
+client_secret.json
+data/
+runs/
+reports/
+.venv/
+__pycache__/
+*.pyc
+logs_daily.txt

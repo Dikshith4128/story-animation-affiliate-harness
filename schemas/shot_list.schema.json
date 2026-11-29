@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ShotList",
+  "type": "object",
+  "required": ["duration_sec", "environment", "characters", "product", "shots"],
+  "properties": {
+    "duration_sec": {"type": "number", "minimum": 5, "maximum": 180},
+    "environment": {
+      "type": "object",
+      "required": ["preset", "lighting", "palette"],
+      "properties": {"preset": {"type": "string"}, "lighting": {"type": "string"}, "palette": {"type": "string"}}
+    },
+    "characters": {
+      "type": "array", "minItems": 0, "maxItems": 2,
+      "items": {"type": "object", "required": ["id"], "properties": {
+        "id": {"type": "string", "enum": ["c1", "c2"]},
+        "outfit_color": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 3, "maxItems": 3}
+      }}
+    },
+    "product": {
+      "type": "object", "required": ["model_hint"],
+      "properties": {
+        "model_hint": {"type": "string"},
+        "color": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "size_cm": {"type": "number", "minimum": 1, "maximum": 300},
+        "glb": {"type": "string"}
+      }
+    },
+    "shots": {
+      "type": "array", "minItems": 3, "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": ["id", "t", "camera", "blocking", "actions"],
+        "properties": {
+          "id": {"type": "string"},
+          "t": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "camera": {"type": "object", "required": ["preset"], "properties": {"preset": {"type": "string"}, "target": {"type": "string"}}},
+          "blocking": {"type": "object", "additionalProperties": {"type": "string"}},
+          "actions": {"type": "array", "items": {"type": "object", "required": ["actor", "anim"],
+                       "properties": {"actor": {"type": "string"}, "anim": {"type": "string"}}}},
+          "caption": {"type": "string"},
+          "vo": {"type": "string"}
+        }
+      }
+    }
+  }
+}

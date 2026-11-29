@@ -1,0 +1,13 @@
+langgraph>=1.2,<2
+langgraph-checkpoint-sqlite>=2
+pydantic>=2.7
+jsonschema>=4.20
+PyYAML>=6
+requests>=2.31
+numpy>=1.26
+youtube-transcript-api>=1.0
+# Only needed when platforms.youtube.upload = true
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.2
+# Dev
+pytest>=8

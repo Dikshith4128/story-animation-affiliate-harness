@@ -1,0 +1,4 @@
+# One topic, product type or Reel idea per line. The research loop treats these as extra signal.
+# Example:
+# rechargeable desk lamp
+# monsoon laundry drying hacks
