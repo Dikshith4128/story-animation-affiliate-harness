@@ -524,8 +524,8 @@ def build():
     story.extend(sec(12, "Demo Video", S))
     demo_box = Table(
         [[Paragraph(
-            "<b>Demo Video Link:</b><br/>"
-            "[To be inserted]<br/><br/>"
+            "<b>Demo Video:</b><br/>"
+            "Available on the GitHub repository<br/><br/>"
             "The demo covers:<br/>"
             "&bull; Dry-run mode: full pipeline with no API keys or Blender<br/>"
             "&bull; Research loop producing shortlist and format library<br/>"
@@ -553,7 +553,7 @@ def build():
 
     repo_box = Table(
         [[Paragraph(
-            "<b>Repository:</b> [To be created as public GitHub repo]",
+            '<b>Repository:</b> github.com/Dikshith4128/story-animation-affiliate-harness',
             ParagraphStyle("", fontSize=12, leading=18, textColor=GT, alignment=TA_CENTER)
         )]],
         colWidths=[PAGE_W - 2*MARGIN - 20]
