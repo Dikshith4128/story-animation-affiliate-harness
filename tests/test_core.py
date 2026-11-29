@@ -1,6 +1,7 @@
 """Tests that don't need LangGraph or Blender (run anywhere with: pytest -q)."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -90,7 +91,7 @@ def test_kg_winning(tmp_path):
     assert {r["key"] for r in w} == {"pov_situation", "before_after"}
 
 
-@pytest.mark.skipif(subprocess.run(["which", "ffmpeg"], capture_output=True).returncode != 0, reason="ffmpeg missing")
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg missing")
 def test_placeholder_render_and_compose(tmp_path):
     from harness import render
 
