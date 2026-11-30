@@ -1,0 +1,4 @@
+# Amazon Associates tracking IDs (one per line)
+# Get yours at: https://affiliate-program.amazon.in
+# Format: yourstorename-21
+# Leave this file with just comments until you have a real ID.

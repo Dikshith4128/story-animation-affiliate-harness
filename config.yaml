@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────────────────────
 #  Harness configuration.  Secrets go in .env, never here.
 # ─────────────────────────────────────────────────────────────
-mode: dry_run            # dry_run = no keys needed, fake data, placeholder renders
+mode: live               # dry_run = no keys needed, fake data, placeholder renders
                          # live    = real APIs (needs keys in .env)
 
 creator:
@@ -26,7 +26,7 @@ affiliate:
   onscreen_label: "Ad · Affiliate link"
 
 llm:
-  provider: anthropic
+  provider: claude_cli    # claude_cli = uses your Claude subscription (free), anthropic = pay-per-token API
   writer_model: claude-sonnet-5-5
   critic_model: claude-opus-5-5     # different model from writer = "fresh eyes"
   fast_model: claude-haiku-5-5      # extraction / bulk transcript analysis

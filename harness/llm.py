@@ -1,5 +1,7 @@
-"""LLM client. Live mode: Anthropic Messages API over HTTPS (no SDK needed).
-Dry-run mode: deterministic fake responses (harness.fake) so the whole graph runs with no keys.
+"""LLM client with three backends:
+1. claude_cli  — uses `claude -p` (Claude Code subscription, no extra cost)
+2. anthropic   — direct Anthropic Messages API (needs ANTHROPIC_API_KEY, pay-per-token)
+3. dry_run     — deterministic fake responses (harness.fake), no keys needed
 
 L0 self-repair: json() re-asks once with the parse error if the model returns invalid JSON."""
 from __future__ import annotations
@@ -7,6 +9,8 @@ from __future__ import annotations
 import base64
 import json
 import re
+import shutil
+import subprocess
 import time
 from pathlib import Path
 
@@ -39,18 +43,51 @@ def _extract_json(text: str):
     raise ValueError("no valid JSON found")
 
 
+def _find_claude_cli() -> str:
+    p = shutil.which("claude")
+    if p:
+        return p
+    for candidate in (
+        Path.home() / ".local" / "bin" / "claude",
+        Path.home() / ".local" / "bin" / "claude.exe",
+    ):
+        if candidate.exists():
+            return str(candidate)
+    raise LLMError("claude CLI not found on PATH — install Claude Code or set provider: anthropic")
+
+
 class LLM:
     def __init__(self, cfg: dict) -> None:
         self.cfg = cfg
         self.dry = is_dry(cfg)
+        self.provider = cfg["llm"].get("provider", "anthropic")
         self.key = secret("ANTHROPIC_API_KEY")
-        if not self.dry and not self.key:
-            raise LLMError("ANTHROPIC_API_KEY missing in .env (or set mode: dry_run)")
+        if not self.dry and self.provider == "anthropic" and not self.key:
+            raise LLMError("ANTHROPIC_API_KEY missing in .env (or set provider: claude_cli)")
+        if not self.dry and self.provider == "claude_cli":
+            self._claude_bin = _find_claude_cli()
 
     def _model(self, role: str) -> str:
         return self.cfg["llm"].get(f"{role}_model", self.cfg["llm"]["writer_model"])
 
-    def _call(self, system: str, prompt: str, role: str, images: list[str] | None, meter: Meter | None) -> str:
+    def _call_claude_cli(self, system: str, prompt: str, meter: Meter | None) -> str:
+        full_prompt = f"{system}\n\n{prompt}" if system else prompt
+        try:
+            result = subprocess.run(
+                [self._claude_bin, "-p", full_prompt, "--output-format", "text"],
+                capture_output=True, text=True, timeout=300,
+            )
+            if result.returncode != 0:
+                raise LLMError(f"claude CLI failed (exit {result.returncode}): {result.stderr[:300]}")
+            if meter:
+                meter.add(llm_calls=1)
+            return result.stdout.strip()
+        except subprocess.TimeoutExpired:
+            raise LLMError("claude CLI timed out after 300s")
+        except FileNotFoundError:
+            raise LLMError(f"claude CLI not found at {self._claude_bin}")
+
+    def _call_api(self, system: str, prompt: str, role: str, images: list[str] | None, meter: Meter | None) -> str:
         content: list[dict] = []
         for img in images or []:
             data = base64.b64encode(Path(img).read_bytes()).decode()
@@ -86,6 +123,11 @@ class LLM:
                 last = str(e)
                 time.sleep(2 ** attempt * 2)
         raise LLMError(f"Anthropic API failed after retries: {last}")
+
+    def _call(self, system: str, prompt: str, role: str, images: list[str] | None, meter: Meter | None) -> str:
+        if self.provider == "claude_cli":
+            return self._call_claude_cli(system, prompt, meter)
+        return self._call_api(system, prompt, role, images, meter)
 
     def text(self, prompt: str, system: str = "", role: str = "writer", images=None, meter=None, task: str = "") -> str:
         if self.dry:

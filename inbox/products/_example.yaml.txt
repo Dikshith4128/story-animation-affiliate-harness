@@ -1,0 +1,18 @@
+# Copy facts from the product listing. Only facts listed here may appear as claims in videos.
+id: B0EXAMPLE1                 # ASIN
+title: "Magnetic Cable Organizer Clips (Pack of 6)"
+short_name: "cable clips"
+url: "https://www.amazon.in/dp/B0EXAMPLE1"
+category: "home & kitchen"
+price_inr: 299                 # used only for scoring; never stated in videos
+commission_rate: 0.05          # from the CURRENT Associates fee schedule for this category
+rating: 4.3
+review_count: 2150
+features:
+  - "Holds up to 6 cables on the desk edge"
+  - "Magnetic clips detach for quick unplugging"
+  - "Adhesive base, no drilling"
+colors: ["black"]
+size_cm: 12
+model_hint: flat               # box | bottle | cylinder | flat | sphere | device | cable
+model_glb: ""                  # optional path to a .glb model of the product
