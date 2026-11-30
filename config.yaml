@@ -50,7 +50,7 @@ blender:
 output:
   resolution: [1080, 1920]
   fps: 30
-  target_length_sec: [20, 45]
+  target_length_sec: [22, 35]       # Research: 16-30s highest viral velocity
   max_videos_per_day: 1
 
 loops:
@@ -70,22 +70,25 @@ research:
   transcript_delay_sec: 2.0         # be gentle; YouTube blocks aggressive clients
   youtube_daily_quota: 10000        # search.list costs 100 units each
   seed_topics:
-    - "useful home gadgets"
-    - "kitchen tools that make sense"
-    - "desk setup upgrade"
-    - "travel essentials"
-    - "hostel room hacks"
-  general_viral_queries:            # non-product formats: learn what audiences enjoy, not just ads
-    - "POV relatable shorts"
-    - "satisfying 3d animation shorts"
-    - "funny animated story shorts"
-    - "things that just make sense"
+    - "kitchen gadgets satisfying demo"
+    - "desk setup transformation accessories"
+    - "home organization before after"
+    - "travel packing essentials hacks"
+    - "beauty tools viral reels"
+    - "hostel room hacks students"
+    - "budget home upgrade gadgets"
+  general_viral_queries:
+    - "POV relatable shorts india"
+    - "satisfying 3D animation product demo"
+    - "before after transformation shorts"
+    - "oddly satisfying kitchen gadgets"
+    - "this gadget changed everything shorts"
 
 scoring_weights:
   trend_velocity: 0.30
-  demo_ability: 0.25
+  demo_ability: 0.30
   commission: 0.15
-  trust: 0.15
+  trust: 0.10
   saturation_penalty: 0.15
 
 excluded_categories: [supplement, medicine, medical, health device, skincare, cosmetic claim, financial, weapon, knife, adult, baby food, infant, tobacco, vape, alcohol]
